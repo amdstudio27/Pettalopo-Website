@@ -1,4 +1,4 @@
-name: Deploy SIMPATIK for Website
+name: Deploy Pettalopo Website
 on:
   push:
     branches: [main]
