@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ambalan La Surullah Petta Lopo</title>
+<style>
+:root{--m:#b3121d;--t:#6e0a12;--p:#fff;--a:#f4f2f2;--h:#1d1718}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,sans-serif;color:var(--h);background:var(--p);line-height:1.6;overflow-x:hidden}
+#bar{position:fixed;top:0;left:0;height:3px;width:100%;background:#ffd34d;transform-origin:left;transform:scaleX(0);z-index:9}
+nav{position:fixed;top:0;width:100%;display:flex;flex-wrap:wrap;justify-content:center;gap:16px;padding:14px;z-index:8;transition:.3s}
+nav a{color:#fff;text-decoration:none;font-weight:600;font-size:14px}
+nav.on{background:var(--t);box-shadow:0 4px 14px #0003}
+section{position:relative;padding:90px 24px 100px;text-align:center}
+.in{max-width:900px;margin:auto}
+h1{font-size:clamp(2.2rem,9vw,4rem);line-height:1.1;margin:18px 0}
+h2{font-size:clamp(1.7rem,6vw,2.5rem);margin-bottom:18px}
+.red{background:var(--m);color:#fff}.grey{background:var(--a)}.dark{background:var(--t);color:#fff}
+.hero{min-height:100vh;display:flex;align-items:center}
+.curve::after{content:"";position:absolute;left:-10%;width:120%;bottom:-1px;height:50px;background:var(--next,#fff);border-radius:50% 50% 0 0/100% 100% 0 0}
+.logo{width:150px;animation:zoom 1.2s ease both}
+h1 span{display:inline-block;animation:up .8s ease both}
+.btn{display:inline-block;margin-top:24px;padding:14px 28px;border-radius:40px;background:#fff;color:var(--m);font-weight:700;text-decoration:none;animation:pulse 2.4s infinite}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:28px}
+.card{padding:24px;border-radius:16px;background:#fff;color:var(--h);box-shadow:0 8px 24px #0000001a}
+.photo{aspect-ratio:4/3;display:grid;place-items:center;border-radius:16px;background:linear-gradient(135deg,#b3121d,#6e0a12);color:#fff;font-weight:600}
+.num{display:block;font-size:2rem;font-weight:800;color:var(--m)}
+.js .r{opacity:0;transform:translateY(50px);transition:opacity .7s,transform .7s}
+.js .r.show{opacity:1;transform:none}
+@keyframes up{from{opacity:0;transform:translateY(30px)}}
+@keyframes zoom{from{opacity:0;transform:scale(.5)}}
+@keyframes pulse{50%{transform:scale(1.05)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .r{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<nav><a href="#tentang">Tentang</a><a href="#kegiatan">Kegiatan</a><a href="#daftar">Penerimaan</a><a href="#kontak">Kontak</a></nav>
+
+<section class="red hero curve">
+ <div class="in">
+  <img class="logo" alt="Logo Pettalopo" src="pettalopo-logo.png" onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/amdstudio27/Pettalopo-Mobile/main/pettalopo-logo.png'">
+  <h1><span>Bergerak.</span> <span style="animation-delay:.3s">Berkarya.</span> <span style="animation-delay:.6s">Mengabdi.</span></h1>
+  <p>Ambalan La Surullah Petta Lopo</p>
+  <a class="btn" href="#daftar">Penerimaan Anggota Baru</a>
+ </div>
+</section>
+
+<section id="tentang" class="curve" style="--next:#f4f2f2">
+ <div class="in">
+  <h2 class="r">Tentang Ambalan</h2>
+  <p class="r">[Isi sejarah singkat ambalan di sini]</p>
+  <div class="grid">
+   <div class="card r"><h3>Visi</h3><p>[Isi visi]</p></div>
+   <div class="card r" style="transition-delay:.15s"><h3>Misi</h3><p>[Isi misi]</p></div>
+   <div class="card r" style="transition-delay:.3s"><h3>Dewan Ambalan</h3><p>[Isi susunan dewan]</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="kegiatan" class="grey curve" style="--next:#b3121d">
+ <div class="in">
+  <h2 class="r">Dokumentasi Kegiatan</h2>
+  <div class="grid">
+   <div class="photo r">Foto kegiatan 1</div>
+   <div class="photo r" style="transition-delay:.15s">Foto kegiatan 2</div>
+   <div class="photo r" style="transition-delay:.3s">Foto kegiatan 3</div>
+  </div>
+ </div>
+</section>
+
+<section id="daftar" class="red curve" style="--next:#6e0a12">
+ <div class="in">
+  <h2 class="r">Penerimaan Anggota Baru</h2>
+  <p class="r">Jadwal dan syarat: [segera diisi]</p>
+  <div class="grid">
+   <div class="card r"><span class="num">1</span>Isi formulir pendaftaran</div>
+   <div class="card r" style="transition-delay:.15s"><span class="num">2</span>[Tahap seleksi]</div>
+   <div class="card r" style="transition-delay:.3s"><span class="num">3</span>[Pengumuman]</div>
+  </div>
+  <p class="r" style="margin-top:28px;font-weight:700">Link pendaftaran segera dibuka</p>
+ </div>
+</section>
+
+<section id="kontak" class="dark">
+ <div class="in r"><h2>Kontak</h2><p>[Instagram atau nomor resmi ambalan]</p></div>
+</section>
+
+<script>
+const nav=document.querySelector('nav'),bar=document.getElementById('bar');
+addEventListener('scroll',()=>{
+ nav.classList.toggle('on',scrollY>60);
+ bar.style.transform=`scaleX(${scrollY/(document.documentElement.scrollHeight-innerHeight)})`;
+},{passive:true});
+if('IntersectionObserver' in window){
+ document.documentElement.classList.add('js');
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}),{threshold:.15});
+ document.querySelectorAll('.r').forEach(el=>io.observe(el));
+}
+</script>
+</body>
+</html>
