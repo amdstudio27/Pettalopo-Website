@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#e51c24">
+<script>
+/* Animasi pembuka hanya sekali per sesi kunjungan */
+try{if(!sessionStorage.getItem('pettalopo-intro')){document.documentElement.classList.add('intro');sessionStorage.setItem('pettalopo-intro','1')}}catch(e){document.documentElement.classList.add('intro')}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -38,9 +42,14 @@ p{color:inherit}
 .tagline{font-family:"Poppins",sans-serif;font-weight:500}
 .hero{min-height:100svh;display:flex;align-items:center;color:#fff;background:radial-gradient(ellipse at 78% 18%,#ff6970 0,transparent 32%),linear-gradient(135deg,var(--red-deep),var(--red) 58%,#f0444b)}
 .hero:before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 55%,#ffffff0d 55%,#ffffff0d 56%,transparent 56%),radial-gradient(circle at 15% 80%,#fff1 0 2px,transparent 3px);background-size:auto,32px 32px;z-index:0}
-.logo{width:clamp(112px,24vw,164px);height:auto;filter:drop-shadow(0 12px 24px #65071050);animation:zoom 1s ease both}
-.hero h1{max-width:900px;margin-inline:auto;text-shadow:0 4px 24px #65071030}
+.logo-glow{position:relative;display:inline-block}
+.logo-glow:before{content:"";position:absolute;inset:-34%;background:radial-gradient(circle,#ffffff59,transparent 62%);opacity:.35;z-index:-1}
+.logo{width:clamp(112px,24vw,164px);height:auto;filter:drop-shadow(0 12px 24px #65071050)}
+.hero .welcome{margin-top:26px;letter-spacing:.28em}
+.hero h1{max-width:900px;margin:14px auto 0;font-size:clamp(2.1rem,7.2vw,4.4rem);text-shadow:0 4px 24px #65071030}
+.hero .rule{display:block;width:min(180px,40%);height:3px;margin:22px auto 24px;border-radius:3px;background:#ffd34d;transform-origin:center}
 .hero .lead{color:#fff;opacity:.92}
+.veil{position:absolute;inset:0;background:#3a0409;z-index:1;pointer-events:none;opacity:0}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;margin-top:30px;padding:14px 25px;border:1px solid #ffffffb5;border-radius:4px;background:#fff;color:var(--red-deep);font-size:.82rem;font-weight:850;letter-spacing:.06em;text-decoration:none;box-shadow:0 12px 28px #65071030;transition:transform .2s,box-shadow .2s}
 .btn:hover{transform:translateY(-3px);box-shadow:0 16px 34px #65071045}
 .btn.light{background:transparent;color:#fff;border-color:#ffffffb5;box-shadow:none}
@@ -63,7 +72,29 @@ p{color:inherit}
 footer{padding:30px 20px;background:#780811;color:#ffffffbd;text-align:center;font-size:.82rem}
 .js .r{opacity:0;transform:translateY(34px);transition:opacity .7s,transform .7s}
 .js .r.show{opacity:1;transform:none}
-@keyframes zoom{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:scale(1)}}
+
+/* ===== Animasi pembuka sinematik (hanya saat kunjungan pertama dalam sesi) ===== */
+@keyframes veilOut{from{opacity:1}to{opacity:0}}
+@keyframes logoIn{from{opacity:0;transform:scale(1.4);filter:blur(16px) drop-shadow(0 12px 24px #65071050)}to{opacity:1;transform:none;filter:blur(0) drop-shadow(0 12px 24px #65071050)}}
+@keyframes bloom{from{opacity:0;transform:scale(.55)}55%{opacity:1;transform:scale(1)}to{opacity:.35;transform:scale(1.08)}}
+@keyframes fromLeft{from{opacity:0;transform:translateX(-72px);letter-spacing:.7em}to{opacity:.78;transform:none;letter-spacing:.28em}}
+@keyframes fromRight{from{opacity:0;transform:translateX(84px)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes navIn{from{opacity:0;transform:translateY(-100%)}to{opacity:1;transform:none}}
+.intro .veil{animation:veilOut 1.6s ease .3s both}
+.intro .logo{animation:logoIn 1.2s cubic-bezier(.2,.7,.2,1) .5s both}
+.intro .logo-glow:before{animation:bloom 1.8s ease .7s both}
+.intro .hero .welcome{animation:fromLeft 1s cubic-bezier(.2,.7,.2,1) 1.5s both}
+.intro .hero h1 span{animation:fromRight .9s cubic-bezier(.2,.7,.2,1) both}
+.intro .hero h1 span:nth-child(1){animation-delay:1.9s}
+.intro .hero h1 span:nth-child(2){animation-delay:2.1s}
+.intro .hero h1 span:nth-child(3){animation-delay:2.3s}
+.intro .hero .rule{animation:grow .8s ease 2.5s both}
+.intro .hero .lead{animation:rise .8s ease 2.7s both}
+.intro .hero .btn{animation:rise .8s ease 3s both}
+.intro nav{animation:navIn .8s ease 3.2s both}
+
 @media(max-width:560px){
  nav{gap:10px 17px;padding:14px 10px}
  nav a{font-size:11px}
@@ -87,10 +118,12 @@ footer{padding:30px 20px;background:#780811;color:#ffffffbd;text-align:center;fo
 
 <main>
 <section class="hero diagonal">
+ <div class="veil" aria-hidden="true"></div>
  <div class="in">
-  <img class="logo" alt="Logo Pettalopo" src="pettalopo-logo.png" onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/amdstudio27/Pettalopo-Mobile/main/pettalopo-logo.png'">
-  <p class="eyebrow">Ambalan La Surullah Petta Lopo</p>
-  <h1><span>Bergerak.</span> <span>Berkarya.</span><br><span>Mengabdi.</span></h1>
+  <span class="logo-glow"><img class="logo" alt="Logo Pettalopo" src="pettalopo-logo.png" onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/amdstudio27/Pettalopo-Mobile/main/pettalopo-logo.png'"></span>
+  <p class="eyebrow welcome">Selamat Datang di</p>
+  <h1><span>Ambalan</span> <span>La Surullah</span> <span>Petta Lopo</span></h1>
+  <span class="rule" aria-hidden="true"></span>
   <p class="lead tagline">Tempat bertumbuh, belajar memimpin, dan mengabdi melalui Gerakan Pramuka.</p>
   <a class="btn" href="#daftar">PENERIMAAN ANGGOTA BARU <span aria-hidden="true">↗</span></a>
  </div>
