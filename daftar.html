@@ -58,6 +58,7 @@ textarea{min-height:104px;resize:vertical}
 .done p{max-width:460px;margin:0 auto;color:var(--muted)}
 .done a{display:inline-block;margin-top:26px;padding:14px 25px;border-radius:4px;background:var(--red);color:#fff;font-size:.82rem;font-weight:850;letter-spacing:.06em;text-decoration:none}
 footer{padding:26px 20px;background:var(--footer);color:#ffffffbd;text-align:center;font-size:.82rem}
+footer a{color:#fff;font-weight:700}
 .rise{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
 @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -86,6 +87,9 @@ footer{padding:26px 20px;background:var(--footer);color:#ffffffbd;text-align:cen
 
   <div class="field"><label for="nama_panggilan">Nama Panggilan <span class="req">*</span></label>
    <input id="nama_panggilan" name="nama_panggilan" type="text" required maxlength="60" autocomplete="nickname"></div>
+
+  <div class="field"><label for="nomor_whatsapp">Nomor WhatsApp <span class="req">*</span></label>
+   <input id="nomor_whatsapp" name="nomor_whatsapp" type="tel" required pattern="[+]?[0-9 \-]{9,20}" maxlength="20" autocomplete="tel" inputmode="tel" placeholder="Contoh: 0812 3456 7890"></div>
 
   <div class="field"><label for="kelas">Kelas <span class="req">*</span></label>
    <input id="kelas" name="kelas" type="text" required maxlength="30" placeholder="Contoh: X-3"></div>
@@ -122,13 +126,16 @@ footer{padding:26px 20px;background:var(--footer);color:#ffffffbd;text-align:cen
   <a href="./">KEMBALI KE BERANDA</a>
  </section>
 </main>
-<footer>© <span id="year"></span> Ambalan La Surullah Petta Lopo</footer>
+<footer>
+ <p>Kontak resmi: <a href="https://wa.me/6288242157335">WhatsApp +62 882-4215-7335</a></p>
+ <p>© <span id="year"></span> Ambalan La Surullah Petta Lopo</p>
+</footer>
 
 <script>
 const API='https://jqjqfvxlrknhuqotoqgg.supabase.co/rest/v1/penerimaan_anggota_baru';
 const KEY='sb_publishable_-sXWI4J1JnZY0nnNWdqFbw_OG_xhcU3';
 const DRAFT='pettalopo-pendaftaran-draft';
-const names=['nama_lengkap','nama_panggilan','kelas','alamat','asal_smp','alasan_masuk','pengalaman_pramuka','pengalaman_organisasi_lain','minat_bakat'];
+const names=['nama_lengkap','nama_panggilan','nomor_whatsapp','kelas','alamat','asal_smp','alasan_masuk','pengalaman_pramuka','pengalaman_organisasi_lain','minat_bakat'];
 const f=document.getElementById('form'),btn=document.getElementById('send'),err=document.getElementById('err'),done=document.getElementById('done');
 document.getElementById('year').textContent=new Date().getFullYear();
 
