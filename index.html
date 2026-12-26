@@ -24,19 +24,18 @@ try{if(!sessionStorage.getItem('pettalopo-intro')){document.documentElement.clas
   --white:#fff;
   --line:#f3d7d9;
   --shadow:0 18px 48px rgba(86,13,20,.12);
-  /* Tinggi batas perbukitan dan lebar satu ulangan gambar */
-  --wh:clamp(64px,10vw,120px);
-  --tw:clamp(560px,100vw,1440px);
-  /* Lapisan belakang: perbukitan landai yang bergeser pelan */
-  --w-back:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath d='M0 60C120 60 180 28 300 28C420 28 480 66 600 66C720 66 780 34 900 34C1020 34 1080 70 1200 70C1320 70 1380 60 1440 60V100H0Z'/%3E%3C/svg%3E");
-  /* a: bukit, tenda, pinus (api unggun dipasang terpisah) */
-  --w-a:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath d='M0 64H360C440 64 470 50 560 50C650 50 680 66 780 66C880 66 910 54 1000 54C1090 54 1120 64 1220 64H1440V100H0Z M150 66L190 38L230 66Z M40 28l5 12.2h-2.5l6.5 10.8h-3.2l8.3 13h-28l8.3-13h-3.2l6.5-10.8h-2.5l5-12.2Z M75 28l5 12.2h-2.5l6.5 10.8h-3.2l8.3 13h-28l8.3-13h-3.2l6.5-10.8h-2.5l5-12.2Z M560 14l5 12.2h-2.5l6.5 10.8h-3.2l8.3 13h-28l8.3-13h-3.2l6.5-10.8h-2.5l5-12.2Z M1000 18l5 12.2h-2.5l6.5 10.8h-3.2l8.3 13h-28l8.3-13h-3.2l6.5-10.8h-2.5l5-12.2Z M1260 16l7 17h-3.5l9 15h-4.5l11.5 18h-39l11.5-18h-4.5l9-15h-3.5l7-17Z M1305 30l5 12.2h-2.5l6.5 10.8h-3.2l8.3 13h-28l8.3-13h-3.2l6.5-10.8h-2.5l5-12.2Z M1350 14l7 17h-3.5l9 15h-4.5l11.5 18h-39l11.5-18h-4.5l9-15h-3.5l7-17Z M1395 28l5 12.2h-2.5l6.5 10.8h-3.2l8.3 13h-28l8.3-13h-3.2l6.5-10.8h-2.5l5-12.2Z'/%3E%3C/svg%3E");
-  /* b: deretan pinus */
-  --w-b:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath d='M0 68H100C220 68 260 60 380 60C500 60 540 70 680 70C820 70 860 62 980 62C1100 62 1140 68 1260 68H1440V100H0Z M30 20l7 17h-3.5l9 15h-4.5l11.5 18h-39l11.5-18h-4.5l9-15h-3.5l7-17Z M64 34l5 12.2h-2.5l6.5 10.8h-3.2l8.3 13h-28l8.3-13h-3.2l6.5-10.8h-2.5l5-12.2Z M98 20l7 17h-3.5l9 15h-4.5l11.5 18h-39l11.5-18h-4.5l9-15h-3.5l7-17Z M350 26l5 12.2h-2.5l6.5 10.8h-3.2l8.3 13h-28l8.3-13h-3.2l6.5-10.8h-2.5l5-12.2Z M382 12l7 17h-3.5l9 15h-4.5l11.5 18h-39l11.5-18h-4.5l9-15h-3.5l7-17Z M416 26l5 12.2h-2.5l6.5 10.8h-3.2l8.3 13h-28l8.3-13h-3.2l6.5-10.8h-2.5l5-12.2Z M650 36l5 12.2h-2.5l6.5 10.8h-3.2l8.3 13h-28l8.3-13h-3.2l6.5-10.8h-2.5l5-12.2Z M684 22l7 17h-3.5l9 15h-4.5l11.5 18h-39l11.5-18h-4.5l9-15h-3.5l7-17Z M718 36l5 12.2h-2.5l6.5 10.8h-3.2l8.3 13h-28l8.3-13h-3.2l6.5-10.8h-2.5l5-12.2Z M950 28l5 12.2h-2.5l6.5 10.8h-3.2l8.3 13h-28l8.3-13h-3.2l6.5-10.8h-2.5l5-12.2Z M982 14l7 17h-3.5l9 15h-4.5l11.5 18h-39l11.5-18h-4.5l9-15h-3.5l7-17Z M1016 28l5 12.2h-2.5l6.5 10.8h-3.2l8.3 13h-28l8.3-13h-3.2l6.5-10.8h-2.5l5-12.2Z M1290 20l7 17h-3.5l9 15h-4.5l11.5 18h-39l11.5-18h-4.5l9-15h-3.5l7-17Z M1326 34l5 12.2h-2.5l6.5 10.8h-3.2l8.3 13h-28l8.3-13h-3.2l6.5-10.8h-2.5l5-12.2Z M1366 20l7 17h-3.5l9 15h-4.5l11.5 18h-39l11.5-18h-4.5l9-15h-3.5l7-17Z M1405 34l5 12.2h-2.5l6.5 10.8h-3.2l8.3 13h-28l8.3-13h-3.2l6.5-10.8h-2.5l5-12.2Z'/%3E%3C/svg%3E");
-  /* c: bukit berlapis dengan bendera */
-  --w-c:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath d='M0 70C100 70 160 36 280 36C400 36 440 60 560 60C680 60 720 28 860 28C1000 28 1040 62 1160 62C1280 62 1340 70 1440 70V100H0Z M278 14h3v24h-3Z M281 14L304 20L281 26Z M858 6h3v24h-3Z M861 6L884 12L861 18Z M20 36l5 12.2h-2.5l6.5 10.8h-3.2l8.3 13h-28l8.3-13h-3.2l6.5-10.8h-2.5l5-12.2Z M540 26l5 12.2h-2.5l6.5 10.8h-3.2l8.3 13h-28l8.3-13h-3.2l6.5-10.8h-2.5l5-12.2Z M576 12l7 17h-3.5l9 15h-4.5l11.5 18h-39l11.5-18h-4.5l9-15h-3.5l7-17Z M1140 28l5 12.2h-2.5l6.5 10.8h-3.2l8.3 13h-28l8.3-13h-3.2l6.5-10.8h-2.5l5-12.2Z M1176 14l7 17h-3.5l9 15h-4.5l11.5 18h-39l11.5-18h-4.5l9-15h-3.5l7-17Z M1212 30l5 12.2h-2.5l6.5 10.8h-3.2l8.3 13h-28l8.3-13h-3.2l6.5-10.8h-2.5l5-12.2Z M1400 36l5 12.2h-2.5l6.5 10.8h-3.2l8.3 13h-28l8.3-13h-3.2l6.5-10.8h-2.5l5-12.2Z'/%3E%3C/svg%3E");
+  /* Tinggi batas perbukitan. Gambar diskalakan seragam (tanpa melar). */
+  --wh:clamp(78px,12vw,130px);
+  /* Lapisan belakang: perbukitan landai (diam) */
+  --w-back:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1440' height='100' viewBox='0 0 1440 100'%3E%3Cpath d='M0 60C120 60 180 28 300 28C420 28 480 66 600 66C720 66 780 34 900 34C1020 34 1080 70 1200 70C1320 70 1380 60 1440 60V100H0Z'/%3E%3C/svg%3E");
+  /* a: bukit, tenda berpintu, pinus */
+  --w-a:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1440' height='100' viewBox='0 0 1440 100'%3E%3Cdefs%3E%3Cpath id='p' d='M0 0L2.2 6L3.2 9.5L1.6 9L6 17L7.2 21L3.4 20L9.6 29L11 33L5 31.5L13 41L14.6 45.5L6.5 43.5L16.5 53L18 58L2 56V64H-2V56L-18.4 58.4L-16.8 53L-6.8 43.8L-15 45.2L-13.4 40.6L-5.4 31.2L-11.4 33.4L-9.8 29.4L-3.6 20.2L-7.4 21.2L-6.2 16.8L-1.8 9.2L-3.4 9.7L-2.4 5.8Z'/%3E%3C/defs%3E%3Cpath d='M0 64H360C440 64 470 50 560 50C650 50 680 66 780 66C880 66 910 54 1000 54C1090 54 1120 64 1220 64H1440V100H0Z'/%3E%3Cpath fill-rule='evenodd' d='M146 66L190 34L234 66Z M184 66L190 50L196 66Z'/%3E%3Cuse href='%23p' transform='translate(40 27.6) scale(.6)'/%3E%3Cuse href='%23p' transform='translate(70 14.8) scale(.8)'/%3E%3Cuse href='%23p' transform='translate(100 27.6) scale(.6)'/%3E%3Cuse href='%23p' transform='translate(560 7.2) scale(.7)'/%3E%3Cuse href='%23p' transform='translate(1000 11.2) scale(.7)'/%3E%3Cuse href='%23p' transform='translate(1260 2) scale(1)'/%3E%3Cuse href='%23p' transform='translate(1305 21.2) scale(.7)'/%3E%3Cuse href='%23p' transform='translate(1350 8.4) scale(.9)'/%3E%3Cuse href='%23p' transform='translate(1395 27.6) scale(.6)'/%3E%3C/svg%3E");
+  /* b: hutan pinus */
+  --w-b:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1440' height='100' viewBox='0 0 1440 100'%3E%3Cdefs%3E%3Cpath id='p' d='M0 0L2.2 6L3.2 9.5L1.6 9L6 17L7.2 21L3.4 20L9.6 29L11 33L5 31.5L13 41L14.6 45.5L6.5 43.5L16.5 53L18 58L2 56V64H-2V56L-18.4 58.4L-16.8 53L-6.8 43.8L-15 45.2L-13.4 40.6L-5.4 31.2L-11.4 33.4L-9.8 29.4L-3.6 20.2L-7.4 21.2L-6.2 16.8L-1.8 9.2L-3.4 9.7L-2.4 5.8Z'/%3E%3C/defs%3E%3Cpath d='M0 68H100C220 68 260 60 380 60C500 60 540 70 680 70C820 70 860 62 980 62C1100 62 1140 68 1260 68H1440V100H0Z'/%3E%3Cuse href='%23p' transform='translate(26 12.4) scale(.9)'/%3E%3Cuse href='%23p' transform='translate(58 28.4) scale(.65)'/%3E%3Cuse href='%23p' transform='translate(92 6) scale(1)'/%3E%3Cuse href='%23p' transform='translate(345 20.4) scale(.65)'/%3E%3Cuse href='%23p' transform='translate(380 4.4) scale(.9)'/%3E%3Cuse href='%23p' transform='translate(418 17.2) scale(.7)'/%3E%3Cuse href='%23p' transform='translate(645 27.2) scale(.7)'/%3E%3Cuse href='%23p' transform='translate(682 8) scale(1)'/%3E%3Cuse href='%23p' transform='translate(720 24) scale(.75)'/%3E%3Cuse href='%23p' transform='translate(945 19.2) scale(.7)'/%3E%3Cuse href='%23p' transform='translate(982 3.2) scale(.95)'/%3E%3Cuse href='%23p' transform='translate(1018 22.4) scale(.65)'/%3E%3Cuse href='%23p' transform='translate(1290 9.2) scale(.95)'/%3E%3Cuse href='%23p' transform='translate(1325 28.4) scale(.65)'/%3E%3Cuse href='%23p' transform='translate(1365 6) scale(1)'/%3E%3Cuse href='%23p' transform='translate(1405 31.6) scale(.6)'/%3E%3C/svg%3E");
+  /* c: bukit berlapis, bendera, pinus */
+  --w-c:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1440' height='100' viewBox='0 0 1440 100'%3E%3Cdefs%3E%3Cpath id='p' d='M0 0L2.2 6L3.2 9.5L1.6 9L6 17L7.2 21L3.4 20L9.6 29L11 33L5 31.5L13 41L14.6 45.5L6.5 43.5L16.5 53L18 58L2 56V64H-2V56L-18.4 58.4L-16.8 53L-6.8 43.8L-15 45.2L-13.4 40.6L-5.4 31.2L-11.4 33.4L-9.8 29.4L-3.6 20.2L-7.4 21.2L-6.2 16.8L-1.8 9.2L-3.4 9.7L-2.4 5.8Z'/%3E%3C/defs%3E%3Cpath d='M0 70C100 70 160 36 280 36C400 36 440 60 560 60C680 60 720 28 860 28C1000 28 1040 62 1160 62C1280 62 1340 70 1440 70V100H0Z'/%3E%3Cpath d='M278 12h3v26h-3Z M281 12L305 18.5L281 25Z M858 4h3v26h-3Z M861 4L885 10.5L861 17Z'/%3E%3Cuse href='%23p' transform='translate(20 33.6) scale(.6)'/%3E%3Cuse href='%23p' transform='translate(540 20.4) scale(.65)'/%3E%3Cuse href='%23p' transform='translate(578 1.2) scale(.95)'/%3E%3Cuse href='%23p' transform='translate(1140 22.4) scale(.65)'/%3E%3Cuse href='%23p' transform='translate(1178 3.2) scale(.95)'/%3E%3Cuse href='%23p' transform='translate(1214 19.2) scale(.7)'/%3E%3Cuse href='%23p' transform='translate(1400 33.6) scale(.6)'/%3E%3C/svg%3E");
   /* d: bukit landai menuju footer */
-  --w-d:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath d='M0 62C240 62 300 46 480 46C660 46 720 66 960 66C1200 66 1260 62 1440 62V100H0Z M446 12l5 12.2h-2.5l6.5 10.8h-3.2l8.3 13h-28l8.3-13h-3.2l6.5-10.8h-2.5l5-12.2Z M480 12l5 12.2h-2.5l6.5 10.8h-3.2l8.3 13h-28l8.3-13h-3.2l6.5-10.8h-2.5l5-12.2Z M514 12l5 12.2h-2.5l6.5 10.8h-3.2l8.3 13h-28l8.3-13h-3.2l6.5-10.8h-2.5l5-12.2Z'/%3E%3C/svg%3E");
+  --w-d:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1440' height='100' viewBox='0 0 1440 100'%3E%3Cdefs%3E%3Cpath id='p' d='M0 0L2.2 6L3.2 9.5L1.6 9L6 17L7.2 21L3.4 20L9.6 29L11 33L5 31.5L13 41L14.6 45.5L6.5 43.5L16.5 53L18 58L2 56V64H-2V56L-18.4 58.4L-16.8 53L-6.8 43.8L-15 45.2L-13.4 40.6L-5.4 31.2L-11.4 33.4L-9.8 29.4L-3.6 20.2L-7.4 21.2L-6.2 16.8L-1.8 9.2L-3.4 9.7L-2.4 5.8Z'/%3E%3C/defs%3E%3Cpath d='M0 62C240 62 300 46 480 46C660 46 720 66 960 66C1200 66 1260 62 1440 62V100H0Z'/%3E%3Cuse href='%23p' transform='translate(446 12.8) scale(.55)'/%3E%3Cuse href='%23p' transform='translate(480 0) scale(.75)'/%3E%3Cuse href='%23p' transform='translate(514 12.8) scale(.55)'/%3E%3C/svg%3E");
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
@@ -69,22 +68,22 @@ p{color:inherit}
 .btn:hover{transform:translateY(-3px);box-shadow:0 16px 34px #65071045}
 .btn.light{background:transparent;color:#fff;border-color:#ffffffb5;box-shadow:none}
 
-/* ===== Batas perbukitan dan pinus antarbagian ===== */
+/* ===== Batas perbukitan dan pinus antarbagian (diam) ===== */
 .diagonal{--next:var(--white);padding-bottom:calc(var(--wh) + 64px)}
 .wave{position:absolute;left:0;right:0;bottom:-1px;height:var(--wh);z-index:1;pointer-events:none;overflow:hidden}
-.wave i{position:absolute;left:0;bottom:0;height:100%;width:calc(100% + var(--d));background:var(--next);-webkit-mask-image:var(--shape);mask-image:var(--shape);-webkit-mask-repeat:repeat-x;mask-repeat:repeat-x;-webkit-mask-size:var(--d) 100%;mask-size:var(--d) 100%;-webkit-mask-position:0 100%;mask-position:0 100%}
-/* belakang: bukit landai, transparan, bergeser pelan */
-.wave i:nth-child(1){--shape:var(--w-back);--d:calc(var(--tw) * .72);opacity:.5;will-change:transform;animation:driftR 34s linear infinite}
-/* depan: bukit, pinus, tenda, bendera (diam) */
-.wave i:nth-child(2){--d:var(--tw);width:100%}
+.wave i{position:absolute;inset:0;background:var(--next);-webkit-mask-image:var(--shape);mask-image:var(--shape);-webkit-mask-repeat:repeat-x;mask-repeat:repeat-x;-webkit-mask-size:auto 100%;mask-size:auto 100%;-webkit-mask-position:0 100%;mask-position:0 100%}
+.wave i:nth-child(1){--shape:var(--w-back);opacity:.5;-webkit-mask-position:-300px 100%;mask-position:-300px 100%}
 .wave.a i:nth-child(2){--shape:var(--w-a)}
 .wave.b i:nth-child(2){--shape:var(--w-b)}
 .wave.c i:nth-child(2){--shape:var(--w-c)}
 .wave.d i:nth-child(2){--shape:var(--w-d)}
-@keyframes driftR{from{transform:translateX(calc(var(--d) * -1))}to{transform:none}}
-/* api unggun di samping tenda (x = 300 dari 1440 pada gambar bukit) */
-.fire{position:absolute;z-index:2;left:calc(var(--tw) * .2083 - 6px);bottom:calc(var(--wh) * .34);width:clamp(8px,1.4vw,14px);height:clamp(12px,2.3vw,23px);border-radius:50% 50% 50% 50%/65% 65% 35% 35%;background:radial-gradient(circle at 50% 72%,#fff6b0 0,#ffc83d 38%,#ff7a1a 74%,transparent 76%);filter:drop-shadow(0 0 8px #ffb347);transform-origin:50% 100%;animation:flicker 1.1s ease-in-out infinite alternate}
-@keyframes flicker{0%{transform:scale(1,1) skewX(-3deg)}40%{transform:scale(.92,1.14) skewX(3deg)}70%{transform:scale(1.07,.93) skewX(-2deg)}100%{transform:scale(.96,1.1) skewX(2deg)}}
+
+/* ===== Sekelompok burung terbang di hero, berulang tiap 30 detik ===== */
+.birds{position:absolute;inset:0;overflow:hidden;z-index:1;pointer-events:none}
+.flock{position:absolute;left:0;top:24%;transform:translate(-30vw,40px);animation:flock 30s linear 5s infinite}
+.bird{position:absolute;width:clamp(16px,2.6vw,26px);height:auto;fill:none;stroke:#4a0509;stroke-opacity:.8;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;animation:flap .5s ease-in-out infinite alternate}
+@keyframes flock{0%{transform:translate(-30vw,40px)}42%{transform:translate(115vw,-50px)}100%{transform:translate(115vw,-50px)}}
+@keyframes flap{from{transform:scaleY(1)}to{transform:scaleY(.3)}}
 
 .soft{background:var(--red-soft);color:var(--ink)}
 .white{background:#fff;color:var(--ink)}
@@ -102,7 +101,18 @@ p{color:inherit}
 .contact-box{max-width:650px;margin:32px auto 0;padding:28px;border:1px solid #ffffff55;border-radius:12px;background:#ffffff12}
 #kontak .contact-box{border-color:var(--line);background:#fff;color:var(--ink);font-weight:700}
 #kontak .btn.light{color:var(--red-deep);border-color:var(--red-deep)}
-footer{padding:30px 20px;background:var(--footer);color:#ffffffbd;text-align:center;font-size:.82rem}
+
+/* ===== Footer dengan awan bergerak ===== */
+footer{position:relative;overflow:hidden;padding:104px 20px 30px;background:var(--footer);color:#ffffffbd;text-align:center;font-size:.82rem}
+footer p{position:relative;z-index:1;color:inherit}
+.sky{position:absolute;inset:0;pointer-events:none}
+.cloud{position:absolute;left:-240px;fill:#fff;animation:cloud linear infinite}
+.cloud.c1{top:14%;width:150px;height:75px;opacity:.2;animation-duration:70s;animation-delay:-12s}
+.cloud.c2{top:42%;width:100px;height:50px;opacity:.14;animation-duration:95s;animation-delay:-55s}
+.cloud.c3{top:6%;width:200px;height:100px;opacity:.15;animation-duration:120s;animation-delay:-80s}
+.cloud.c4{top:50%;width:124px;height:62px;opacity:.22;animation-duration:82s;animation-delay:-30s}
+@keyframes cloud{from{transform:translateX(0)}to{transform:translateX(calc(100vw + 480px))}}
+
 .js .r{opacity:0;transform:translateY(34px);transition:opacity .7s,transform .7s}
 .js .r.show{opacity:1;transform:none}
 
@@ -139,11 +149,15 @@ footer{padding:30px 20px;background:var(--footer);color:#ffffffbd;text-align:cen
 @media(prefers-reduced-motion:reduce){
  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
  .js .r{opacity:1;transform:none}
+ .birds{display:none}
 }
 </style>
 </head>
 <body>
 <div id="bar"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+ <symbol id="cloud" viewBox="0 0 120 60"><ellipse cx="34" cy="42" rx="26" ry="13"/><ellipse cx="62" cy="34" rx="24" ry="19"/><ellipse cx="90" cy="42" rx="25" ry="13"/><ellipse cx="50" cy="27" rx="16" ry="14"/><rect x="12" y="42" width="98" height="13" rx="6.5"/></symbol>
+</svg>
 <nav aria-label="Navigasi utama">
  <a href="#tentang">TENTANG</a><a href="#kegiatan">KEGIATAN</a><a href="#daftar">PENERIMAAN</a><a href="#kontak">KONTAK</a>
 </nav>
@@ -151,6 +165,17 @@ footer{padding:30px 20px;background:var(--footer);color:#ffffffbd;text-align:cen
 <main>
 <section class="hero diagonal">
  <div class="veil" aria-hidden="true"></div>
+ <div class="birds" aria-hidden="true">
+  <div class="flock">
+   <svg class="bird" style="left:0;top:0;animation-delay:0s" viewBox="0 0 24 12"><path d="M1 9Q6 0 12 8Q18 0 23 9"/></svg>
+   <svg class="bird" style="left:-22px;top:-12px;animation-delay:-.15s" viewBox="0 0 24 12"><path d="M1 9Q6 0 12 8Q18 0 23 9"/></svg>
+   <svg class="bird" style="left:-22px;top:12px;animation-delay:-.3s" viewBox="0 0 24 12"><path d="M1 9Q6 0 12 8Q18 0 23 9"/></svg>
+   <svg class="bird" style="left:-44px;top:-24px;animation-delay:-.2s" viewBox="0 0 24 12"><path d="M1 9Q6 0 12 8Q18 0 23 9"/></svg>
+   <svg class="bird" style="left:-44px;top:24px;animation-delay:-.35s" viewBox="0 0 24 12"><path d="M1 9Q6 0 12 8Q18 0 23 9"/></svg>
+   <svg class="bird" style="left:-66px;top:-36px;animation-delay:-.1s" viewBox="0 0 24 12"><path d="M1 9Q6 0 12 8Q18 0 23 9"/></svg>
+   <svg class="bird" style="left:-66px;top:36px;animation-delay:-.25s" viewBox="0 0 24 12"><path d="M1 9Q6 0 12 8Q18 0 23 9"/></svg>
+  </div>
+ </div>
  <div class="in">
   <span class="logo-glow"><img class="logo" alt="Logo Pettalopo" src="pettalopo-logo.png" onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/amdstudio27/Pettalopo-Mobile/main/pettalopo-logo.png'"></span>
   <p class="eyebrow welcome">Selamat Datang di</p>
@@ -159,7 +184,7 @@ footer{padding:30px 20px;background:var(--footer);color:#ffffffbd;text-align:cen
   <p class="lead tagline">Tempat bertumbuh, belajar memimpin, dan mengabdi melalui Gerakan Pramuka.</p>
   <a class="btn" href="#daftar">PENERIMAAN ANGGOTA BARU <span aria-hidden="true">↗</span></a>
  </div>
- <div class="wave a" aria-hidden="true"><i></i><i></i><b class="fire"></b></div>
+ <div class="wave a" aria-hidden="true"><i></i><i></i></div>
 </section>
 
 <section id="tentang" class="white diagonal" style="--next:var(--mist)">
@@ -216,7 +241,15 @@ footer{padding:30px 20px;background:var(--footer);color:#ffffffbd;text-align:cen
  <div class="wave d" aria-hidden="true"><i></i><i></i></div>
 </section>
 </main>
-<footer>© <span id="year"></span> Ambalan La Surullah Petta Lopo</footer>
+<footer>
+ <div class="sky" aria-hidden="true">
+  <svg class="cloud c1" viewBox="0 0 120 60"><use href="#cloud"/></svg>
+  <svg class="cloud c2" viewBox="0 0 120 60"><use href="#cloud"/></svg>
+  <svg class="cloud c3" viewBox="0 0 120 60"><use href="#cloud"/></svg>
+  <svg class="cloud c4" viewBox="0 0 120 60"><use href="#cloud"/></svg>
+ </div>
+ <p>© <span id="year"></span> Ambalan La Surullah Petta Lopo</p>
+</footer>
 
 <script>
 const nav=document.querySelector('nav'),bar=document.getElementById('bar');
