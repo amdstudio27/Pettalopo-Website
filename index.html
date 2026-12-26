@@ -17,11 +17,20 @@ try{if(!sessionStorage.getItem('pettalopo-intro')){document.documentElement.clas
   --red:#e51c24;
   --red-deep:#a90f19;
   --red-soft:#fff0f0;
+  --mist:#f6f1f1;
+  --footer:#780811;
   --ink:#261b1c;
   --muted:#725e60;
   --white:#fff;
   --line:#f3d7d9;
   --shadow:0 18px 48px rgba(86,13,20,.12);
+  /* Tinggi gelombang dan lebar satu periode gelombang */
+  --wh:clamp(54px,9vw,104px);
+  --tw:clamp(560px,100vw,1440px);
+  /* Bentuk gelombang (a: landai, b: rapat, c: lebih berombak) */
+  --w-a:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath d='M0 50C240 10 480 10 720 50S1200 90 1440 50V100H0Z'/%3E%3C/svg%3E");
+  --w-b:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 100' preserveAspectRatio='none'%3E%3Cpath d='M0 55C120 15 240 15 360 55S600 95 720 55V100H0Z'/%3E%3C/svg%3E");
+  --w-c:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath d='M0 50C180 -5 540 -5 720 50S1260 105 1440 50V100H0Z'/%3E%3C/svg%3E");
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
@@ -53,11 +62,22 @@ p{color:inherit}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;margin-top:30px;padding:14px 25px;border:1px solid #ffffffb5;border-radius:4px;background:#fff;color:var(--red-deep);font-size:.82rem;font-weight:850;letter-spacing:.06em;text-decoration:none;box-shadow:0 12px 28px #65071030;transition:transform .2s,box-shadow .2s}
 .btn:hover{transform:translateY(-3px);box-shadow:0 16px 34px #65071045}
 .btn.light{background:transparent;color:#fff;border-color:#ffffffb5;box-shadow:none}
-.diagonal{--next:var(--white);padding-bottom:145px}
-.diagonal:after{content:"";position:absolute;z-index:1;left:0;right:0;bottom:0;height:76px;background:var(--next);clip-path:polygon(0 45%,100% 0,100% 100%,0 100%)}
-.diagonal.reverse:after{clip-path:polygon(0 0,100% 45%,100% 100%,0 100%)}
+
+/* ===== Batas bergelombang antarbagian ===== */
+.diagonal{--next:var(--white);padding-bottom:calc(var(--wh) + 64px)}
+.wave{position:absolute;left:0;right:0;bottom:-1px;height:var(--wh);z-index:1;pointer-events:none;overflow:hidden}
+.wave i{position:absolute;left:0;bottom:0;height:100%;width:calc(100% + var(--d));background:var(--next);-webkit-mask-image:var(--shape);mask-image:var(--shape);-webkit-mask-repeat:repeat-x;mask-repeat:repeat-x;-webkit-mask-size:var(--d) 100%;mask-size:var(--d) 100%;-webkit-mask-position:0 100%;mask-position:0 100%;will-change:transform}
+.wave i:nth-child(1){--shape:var(--w-b);--d:calc(var(--tw) * .72);opacity:.5;animation:driftR 30s linear infinite}
+.wave i:nth-child(2){--d:var(--tw);animation:driftL 18s linear infinite}
+.wave.a i:nth-child(2){--shape:var(--w-a)}
+.wave.b i:nth-child(2){--shape:var(--w-b)}
+.wave.c i:nth-child(2){--shape:var(--w-c)}
+@keyframes driftL{to{transform:translateX(calc(var(--d) * -1))}}
+@keyframes driftR{from{transform:translateX(calc(var(--d) * -1))}to{transform:none}}
+
 .soft{background:var(--red-soft);color:var(--ink)}
 .white{background:#fff;color:var(--ink)}
+.mist{background:var(--mist);color:var(--ink)}
 .red{background:var(--red);color:#fff}
 .deep{background:var(--red-deep);color:#fff}
 .section-copy{max-width:720px;margin:0 auto;color:var(--muted)}
@@ -69,7 +89,9 @@ p{color:inherit}
 .num{display:block;margin-bottom:8px;color:var(--red);font-size:2.4rem;font-weight:900;line-height:1}
 .deep .num{color:#ffb8bb}
 .contact-box{max-width:650px;margin:32px auto 0;padding:28px;border:1px solid #ffffff55;border-radius:12px;background:#ffffff12}
-footer{padding:30px 20px;background:#780811;color:#ffffffbd;text-align:center;font-size:.82rem}
+#kontak .contact-box{border-color:var(--line);background:#fff;color:var(--ink);font-weight:700}
+#kontak .btn.light{color:var(--red-deep);border-color:var(--red-deep)}
+footer{padding:30px 20px;background:var(--footer);color:#ffffffbd;text-align:center;font-size:.82rem}
 .js .r{opacity:0;transform:translateY(34px);transition:opacity .7s,transform .7s}
 .js .r.show{opacity:1;transform:none}
 
@@ -100,8 +122,7 @@ footer{padding:30px 20px;background:#780811;color:#ffffffbd;text-align:center;fo
  nav a{font-size:11px}
  section{padding:94px 20px 116px}
  .hero{padding-top:120px}
- .diagonal:after{height:54px}
- .diagonal{padding-bottom:120px}
+ .diagonal{padding-bottom:calc(var(--wh) + 48px)}
  .card{padding:22px}
 }
 @media(prefers-reduced-motion:reduce){
@@ -127,9 +148,10 @@ footer{padding:30px 20px;background:#780811;color:#ffffffbd;text-align:center;fo
   <p class="lead tagline">Tempat bertumbuh, belajar memimpin, dan mengabdi melalui Gerakan Pramuka.</p>
   <a class="btn" href="#daftar">PENERIMAAN ANGGOTA BARU <span aria-hidden="true">↗</span></a>
  </div>
+ <div class="wave a" aria-hidden="true"><i></i><i></i></div>
 </section>
 
-<section id="tentang" class="soft diagonal reverse" style="--next:#fff">
+<section id="tentang" class="white diagonal" style="--next:var(--mist)">
  <div class="in">
   <p class="eyebrow" style="color:var(--red)">Mengenal Kami</p>
   <h2 class="r">Tentang Ambalan</h2>
@@ -140,9 +162,10 @@ footer{padding:30px 20px;background:#780811;color:#ffffffbd;text-align:center;fo
    <article class="card r" style="transition-delay:.24s"><div class="card-mark">03</div><h3>Dewan Ambalan</h3><p>[Isi susunan dewan]</p></article>
   </div>
  </div>
+ <div class="wave b" aria-hidden="true"><i></i><i></i></div>
 </section>
 
-<section id="kegiatan" class="white diagonal" style="--next:var(--red)">
+<section id="kegiatan" class="mist diagonal" style="--next:var(--red)">
  <div class="in">
   <p class="eyebrow" style="color:var(--red)">Jejak Pengabdian</p>
   <h2 class="r">Dokumentasi Kegiatan</h2>
@@ -153,9 +176,10 @@ footer{padding:30px 20px;background:#780811;color:#ffffffbd;text-align:center;fo
    <div class="photo r" style="transition-delay:.24s">Foto kegiatan 3</div>
   </div>
  </div>
+ <div class="wave c" aria-hidden="true"><i></i><i></i></div>
 </section>
 
-<section id="daftar" class="red diagonal reverse" style="--next:var(--red-soft)">
+<section id="daftar" class="red diagonal" style="--next:var(--red-soft)">
  <div class="in">
   <p class="eyebrow">Mari Bergabung</p>
   <h2 class="r">Penerimaan Anggota Baru</h2>
@@ -167,9 +191,10 @@ footer{padding:30px 20px;background:#780811;color:#ffffffbd;text-align:center;fo
   </div>
   <p class="r" style="margin-top:28px;font-weight:750">Link pendaftaran segera dibuka</p>
  </div>
+ <div class="wave a" aria-hidden="true"><i></i><i></i></div>
 </section>
 
-<section id="kontak" class="soft">
+<section id="kontak" class="soft diagonal" style="--next:var(--footer)">
  <div class="in r">
   <p class="eyebrow" style="color:var(--red)">Terhubung</p>
   <h2>Kontak</h2>
@@ -177,6 +202,7 @@ footer{padding:30px 20px;background:#780811;color:#ffffffbd;text-align:center;fo
   <div class="contact-box">Ambalan La Surullah Petta Lopo</div>
   <a class="btn light" href="#tentang">KENALI AMBALAN <span aria-hidden="true">↑</span></a>
  </div>
+ <div class="wave b" aria-hidden="true"><i></i><i></i></div>
 </section>
 </main>
 <footer>© <span id="year"></span> Ambalan La Surullah Petta Lopo</footer>
