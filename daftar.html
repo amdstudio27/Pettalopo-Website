@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#e51c24">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>Pendaftaran Anggota Baru · Ambalan La Surullah Petta Lopo</title>
+<style>
+:root{
+  --red:#e51c24;
+  --red-deep:#a90f19;
+  --red-soft:#fff0f0;
+  --footer:#780811;
+  --ink:#261b1c;
+  --muted:#725e60;
+  --line:#ecd3d5;
+  --wh:clamp(78px,12vw,130px);
+  --w-back:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1440' height='100' viewBox='0 0 1440 100'%3E%3Cpath d='M0 60C120 60 180 28 300 28C420 28 480 66 600 66C720 66 780 34 900 34C1020 34 1080 70 1200 70C1320 70 1380 60 1440 60V100H0Z'/%3E%3C/svg%3E");
+  --w-b:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1440' height='100' viewBox='0 0 1440 100'%3E%3Cdefs%3E%3Cpath id='p' d='M0 0L2.2 6L3.2 9.5L1.6 9L6 17L7.2 21L3.4 20L9.6 29L11 33L5 31.5L13 41L14.6 45.5L6.5 43.5L16.5 53L18 58L2 56V64H-2V56L-18.4 58.4L-16.8 53L-6.8 43.8L-15 45.2L-13.4 40.6L-5.4 31.2L-11.4 33.4L-9.8 29.4L-3.6 20.2L-7.4 21.2L-6.2 16.8L-1.8 9.2L-3.4 9.7L-2.4 5.8Z'/%3E%3C/defs%3E%3Cpath d='M0 68H100C220 68 260 60 380 60C500 60 540 70 680 70C820 70 860 62 980 62C1100 62 1140 68 1260 68H1440V100H0Z'/%3E%3Cuse href='%23p' transform='translate(26 12.4) scale(.9)'/%3E%3Cuse href='%23p' transform='translate(58 28.4) scale(.65)'/%3E%3Cuse href='%23p' transform='translate(92 6) scale(1)'/%3E%3Cuse href='%23p' transform='translate(345 20.4) scale(.65)'/%3E%3Cuse href='%23p' transform='translate(380 4.4) scale(.9)'/%3E%3Cuse href='%23p' transform='translate(418 17.2) scale(.7)'/%3E%3Cuse href='%23p' transform='translate(645 27.2) scale(.7)'/%3E%3Cuse href='%23p' transform='translate(682 8) scale(1)'/%3E%3Cuse href='%23p' transform='translate(720 24) scale(.75)'/%3E%3Cuse href='%23p' transform='translate(945 19.2) scale(.7)'/%3E%3Cuse href='%23p' transform='translate(982 3.2) scale(.95)'/%3E%3Cuse href='%23p' transform='translate(1018 22.4) scale(.65)'/%3E%3Cuse href='%23p' transform='translate(1290 9.2) scale(.95)'/%3E%3Cuse href='%23p' transform='translate(1325 28.4) scale(.65)'/%3E%3Cuse href='%23p' transform='translate(1365 6) scale(1)'/%3E%3Cuse href='%23p' transform='translate(1405 31.6) scale(.6)'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:#fff;line-height:1.6;overflow-x:hidden}
+.top{position:relative;isolation:isolate;text-align:center;color:#fff;padding:78px 24px calc(var(--wh) + 30px);background:radial-gradient(ellipse at 78% 18%,#ff6970 0,transparent 34%),linear-gradient(135deg,var(--red-deep),var(--red) 58%,#f0444b);--next:#fff}
+.back{position:absolute;top:18px;left:18px;z-index:3;color:#fff;text-decoration:none;font-size:13px;font-weight:750;letter-spacing:.04em}
+.top .in{position:relative;z-index:2;max-width:620px;margin:auto}
+.logo{width:clamp(84px,18vw,116px);height:auto;filter:drop-shadow(0 10px 20px #65071050)}
+.eyebrow{display:block;margin-top:14px;font-size:.74rem;font-weight:800;letter-spacing:.24em;text-transform:uppercase;opacity:.78}
+.top h1{font-size:clamp(1.7rem,6vw,2.9rem);line-height:1.1;letter-spacing:-.035em;margin:8px 0 12px}
+.top p.sub{opacity:.92;font-size:clamp(.95rem,2.4vw,1.08rem)}
+.wave{position:absolute;left:0;right:0;bottom:-1px;height:var(--wh);z-index:1;pointer-events:none;overflow:hidden}
+.wave i{position:absolute;inset:0;background:var(--next);-webkit-mask-image:var(--shape);mask-image:var(--shape);-webkit-mask-repeat:repeat-x;mask-repeat:repeat-x;-webkit-mask-size:auto 100%;mask-size:auto 100%;-webkit-mask-position:0 100%;mask-position:0 100%}
+.wave i:nth-child(1){--shape:var(--w-back);opacity:.5;-webkit-mask-position:-300px 100%;mask-position:-300px 100%}
+.wave i:nth-child(2){--shape:var(--w-b)}
+
+.wrap{max-width:680px;margin:0 auto;padding:6px 20px 72px}
+.note{margin-bottom:26px;padding:14px 16px;border-left:4px solid var(--red);border-radius:6px;background:var(--red-soft);color:#5b3a3d;font-size:.9rem}
+.field{margin-bottom:20px}
+label{display:block;margin-bottom:6px;font-weight:750;font-size:.93rem}
+label .req{color:var(--red)}
+label small{font-weight:500;color:var(--muted)}
+input,textarea{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:10px;font:inherit;color:var(--ink);background:#fff;transition:border-color .2s,box-shadow .2s}
+input:focus,textarea:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 4px #e51c2420}
+textarea{min-height:104px;resize:vertical}
+.hint{margin-top:5px;font-size:.8rem;color:var(--muted)}
+.alert{margin-bottom:18px;padding:13px 15px;border:1px solid #f1b9bc;border-radius:10px;background:#fff1f1;color:#8a0f16;font-size:.9rem}
+.send{width:100%;padding:16px;border:0;border-radius:6px;background:var(--red);color:#fff;font:inherit;font-size:.86rem;font-weight:850;letter-spacing:.06em;cursor:pointer;box-shadow:0 12px 28px #e51c2438;transition:transform .2s,box-shadow .2s,opacity .2s}
+.send:hover{transform:translateY(-2px);box-shadow:0 16px 34px #e51c2448}
+.send[disabled]{opacity:.65;cursor:wait;transform:none}
+.privacy{margin-top:14px;text-align:center;font-size:.8rem;color:var(--muted)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;overflow:hidden}
+.done{padding:34px 8px;text-align:center}
+.done svg{width:76px;height:76px;margin-bottom:14px}
+.done h2{font-size:clamp(1.5rem,5vw,2rem);letter-spacing:-.03em;margin-bottom:10px}
+.done p{max-width:460px;margin:0 auto;color:var(--muted)}
+.done a{display:inline-block;margin-top:26px;padding:14px 25px;border-radius:4px;background:var(--red);color:#fff;font-size:.82rem;font-weight:850;letter-spacing:.06em;text-decoration:none}
+footer{padding:26px 20px;background:var(--footer);color:#ffffffbd;text-align:center;font-size:.82rem}
+.rise{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+ <a class="back" href="./">← BERANDA</a>
+ <div class="in rise">
+  <img class="logo" alt="Logo Pettalopo" src="pettalopo-logo.png" onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/amdstudio27/Pettalopo-Mobile/main/pettalopo-logo.png'">
+  <span class="eyebrow">Ambalan La Surullah Petta Lopo</span>
+  <h1>Pendaftaran Penerimaan Anggota Baru</h1>
+  <p class="sub">Isi biodata di bawah ini dengan lengkap dan jujur. Pengurus akan memeriksa pendaftaran Anda.</p>
+ </div>
+ <div class="wave" aria-hidden="true"><i></i><i></i></div>
+</header>
+
+<main class="wrap">
+ <form id="form" class="rise" style="animation-delay:.15s" novalidate>
+  <p class="note">Tanda <span style="color:var(--red);font-weight:800">*</span> wajib diisi. Isian Anda tersimpan sementara di perangkat ini, jadi aman bila halaman tertutup sebelum terkirim.</p>
+
+  <div class="hp" aria-hidden="true"><label>Jangan diisi <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+  <div class="field"><label for="nama_lengkap">Nama Lengkap <span class="req">*</span></label>
+   <input id="nama_lengkap" name="nama_lengkap" type="text" required minlength="2" maxlength="120" autocomplete="name" placeholder="Sesuai ijazah atau kartu pelajar"></div>
+
+  <div class="field"><label for="nama_panggilan">Nama Panggilan <span class="req">*</span></label>
+   <input id="nama_panggilan" name="nama_panggilan" type="text" required maxlength="60" autocomplete="nickname"></div>
+
+  <div class="field"><label for="kelas">Kelas <span class="req">*</span></label>
+   <input id="kelas" name="kelas" type="text" required maxlength="30" placeholder="Contoh: X-3"></div>
+
+  <div class="field"><label for="alamat">Alamat <span class="req">*</span></label>
+   <textarea id="alamat" name="alamat" required minlength="5" maxlength="400" autocomplete="street-address" placeholder="Alamat tempat tinggal saat ini"></textarea></div>
+
+  <div class="field"><label for="asal_smp">Asal SMP <span class="req">*</span></label>
+   <input id="asal_smp" name="asal_smp" type="text" required minlength="2" maxlength="120"></div>
+
+  <div class="field"><label for="alasan_masuk">Alasan Masuk Pramuka <span class="req">*</span></label>
+   <textarea id="alasan_masuk" name="alasan_masuk" required minlength="5" maxlength="1500"></textarea></div>
+
+  <div class="field"><label for="pengalaman_pramuka">Pengalaman Organisasi Pramuka <small>(opsional)</small></label>
+   <textarea id="pengalaman_pramuka" name="pengalaman_pramuka" maxlength="1500" placeholder="Jabatan, tingkat, dan lama bergabung"></textarea>
+   <p class="hint">Kosongkan bila belum pernah.</p></div>
+
+  <div class="field"><label for="pengalaman_organisasi_lain">Pengalaman Organisasi Lainnya <small>(opsional)</small></label>
+   <textarea id="pengalaman_organisasi_lain" name="pengalaman_organisasi_lain" maxlength="1500" placeholder="Contoh: OSIS, PMR, Paskibra"></textarea>
+   <p class="hint">Kosongkan bila belum pernah.</p></div>
+
+  <div class="field"><label for="minat_bakat">Minat dan Bakat <span class="req">*</span></label>
+   <textarea id="minat_bakat" name="minat_bakat" required minlength="2" maxlength="800"></textarea></div>
+
+  <p id="err" class="alert" role="alert" hidden></p>
+  <button id="send" class="send" type="submit">KIRIM PENDAFTARAN</button>
+  <p class="privacy">Data hanya digunakan untuk penerimaan anggota baru Ambalan La Surullah Petta Lopo.</p>
+ </form>
+
+ <section id="done" class="done" hidden>
+  <svg viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="36" fill="#fff0f0" stroke="#e51c24" stroke-width="3"/><path d="M22 39l12 12 21-24" fill="none" stroke="#e51c24" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <h2>Pendaftaran Terkirim</h2>
+  <p id="doneText">Terima kasih. Pengurus akan memeriksa pendaftaran Anda. Pantau informasi selanjutnya dari Ambalan.</p>
+  <a href="./">KEMBALI KE BERANDA</a>
+ </section>
+</main>
+<footer>© <span id="year"></span> Ambalan La Surullah Petta Lopo</footer>
+
+<script>
+const API='https://jqjqfvxlrknhuqotoqgg.supabase.co/rest/v1/penerimaan_anggota_baru';
+const KEY='sb_publishable_-sXWI4J1JnZY0nnNWdqFbw_OG_xhcU3';
+const DRAFT='pettalopo-pendaftaran-draft';
+const names=['nama_lengkap','nama_panggilan','kelas','alamat','asal_smp','alasan_masuk','pengalaman_pramuka','pengalaman_organisasi_lain','minat_bakat'];
+const f=document.getElementById('form'),btn=document.getElementById('send'),err=document.getElementById('err'),done=document.getElementById('done');
+document.getElementById('year').textContent=new Date().getFullYear();
+
+try{const d=JSON.parse(localStorage.getItem(DRAFT)||'{}');names.forEach(n=>{if(d[n])f.elements[n].value=d[n]})}catch(e){}
+f.addEventListener('input',()=>{try{const d={};names.forEach(n=>d[n]=f.elements[n].value);localStorage.setItem(DRAFT,JSON.stringify(d))}catch(e){}});
+
+function showDone(nick){
+ f.hidden=true;done.hidden=false;
+ if(nick)document.getElementById('doneText').textContent='Terima kasih, '+nick+'. Pengurus akan memeriksa pendaftaran Anda. Pantau informasi selanjutnya dari Ambalan.';
+ scrollTo({top:0,behavior:'smooth'});
+}
+
+f.addEventListener('submit',async ev=>{
+ ev.preventDefault();err.hidden=true;
+ if(f.elements.website.value){showDone('');return}
+ if(!f.checkValidity()){f.reportValidity();return}
+ const body={};
+ names.forEach(n=>{const v=f.elements[n].value.trim();body[n]=v||null});
+ btn.disabled=true;btn.textContent='MENGIRIM…';
+ const ctrl=new AbortController(),t=setTimeout(()=>ctrl.abort(),20000);
+ try{
+  const r=await fetch(API,{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify(body),signal:ctrl.signal});
+  if(!r.ok)throw new Error('http '+r.status);
+  try{localStorage.removeItem(DRAFT)}catch(e){}
+  showDone(body.nama_panggilan);
+ }catch(e){
+  err.textContent='Pendaftaran belum dapat dikirim. Periksa koneksi internet lalu coba lagi. Isian Anda tetap tersimpan di perangkat ini.';
+  err.hidden=false;err.scrollIntoView({behavior:'smooth',block:'center'});
+ }finally{
+  clearTimeout(t);btn.disabled=false;btn.textContent='KIRIM PENDAFTARAN';
+ }
+});
+</script>
+</body>
+</html>
