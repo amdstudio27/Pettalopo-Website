@@ -26,10 +26,20 @@ try{if(!sessionStorage.getItem('pettalopo-intro')){document.documentElement.clas
   --shadow:0 18px 48px rgba(86,13,20,.12);
   /* Tinggi batas perbukitan. Gambar diskalakan seragam (tanpa melar). */
   --wh:clamp(78px,12vw,130px);
+  /* Batas hero lebih tinggi: bukit menjulang di kiri dan kanan */
+  --hh:calc(var(--wh) * 1.45);
   /* Lapisan belakang: perbukitan landai (diam) */
   --w-back:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1440' height='100' viewBox='0 0 1440 100'%3E%3Cpath d='M0 60C120 60 180 28 300 28C420 28 480 66 600 66C720 66 780 34 900 34C1020 34 1080 70 1200 70C1320 70 1380 60 1440 60V100H0Z'/%3E%3C/svg%3E");
-  /* a: bukit, tenda berpintu, pinus */
-  --w-a:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1440' height='100' viewBox='0 0 1440 100'%3E%3Cdefs%3E%3Cpath id='p' d='M0 0L2.2 6L3.2 9.5L1.6 9L6 17L7.2 21L3.4 20L9.6 29L11 33L5 31.5L13 41L14.6 45.5L6.5 43.5L16.5 53L18 58L2 56V64H-2V56L-18.4 58.4L-16.8 53L-6.8 43.8L-15 45.2L-13.4 40.6L-5.4 31.2L-11.4 33.4L-9.8 29.4L-3.6 20.2L-7.4 21.2L-6.2 16.8L-1.8 9.2L-3.4 9.7L-2.4 5.8Z'/%3E%3C/defs%3E%3Cpath d='M0 64H360C440 64 470 50 560 50C650 50 680 66 780 66C880 66 910 54 1000 54C1090 54 1120 64 1220 64H1440V100H0Z'/%3E%3Cpath fill-rule='evenodd' d='M146 66L190 34L234 66Z M184 66L190 50L196 66Z'/%3E%3Cuse href='%23p' transform='translate(40 27.6) scale(.6)'/%3E%3Cuse href='%23p' transform='translate(70 14.8) scale(.8)'/%3E%3Cuse href='%23p' transform='translate(100 27.6) scale(.6)'/%3E%3Cuse href='%23p' transform='translate(560 7.2) scale(.7)'/%3E%3Cuse href='%23p' transform='translate(1000 11.2) scale(.7)'/%3E%3Cuse href='%23p' transform='translate(1260 2) scale(1)'/%3E%3Cuse href='%23p' transform='translate(1305 21.2) scale(.7)'/%3E%3Cuse href='%23p' transform='translate(1350 8.4) scale(.9)'/%3E%3Cuse href='%23p' transform='translate(1395 27.6) scale(.6)'/%3E%3C/svg%3E");
+  /* Hero: bukit belakang tinggi di kiri dan kanan (dilebarkan penuh) */
+  --w-hh-back:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1440' height='100' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath d='M0 8C180 8 300 30 480 46C640 60 800 60 960 46C1140 30 1260 8 1440 8V100H0Z'/%3E%3C/svg%3E");
+  /* Hero: bukit depan, tinggi di tepi kiri dan kanan, lembah di tengah */
+  --w-hh:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1440' height='100' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath d='M0 22C150 22 260 46 400 62C520 74 600 74 720 74C840 74 920 74 1040 62C1180 46 1290 22 1440 22V100H0Z'/%3E%3C/svg%3E");
+  /* Hero: pinus dan tenda berpintu di sisi kiri */
+  --w-hl:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='100' viewBox='0 0 260 100'%3E%3Cdefs%3E%3Cpath id='p' d='M0 0L2.2 6L3.2 9.5L1.6 9L6 17L7.2 21L3.4 20L9.6 29L11 33L5 31.5L13 41L14.6 45.5L6.5 43.5L16.5 53L18 58L2 56V64H-2V56L-18.4 58.4L-16.8 53L-6.8 43.8L-15 45.2L-13.4 40.6L-5.4 31.2L-11.4 33.4L-9.8 29.4L-3.6 20.2L-7.4 21.2L-6.2 16.8L-1.8 9.2L-3.4 9.7L-2.4 5.8Z'/%3E%3C/defs%3E%3Cuse href='%23p' transform='translate(22 5.6) scale(1.1)'/%3E%3Cuse href='%23p' transform='translate(58 15.2) scale(.95)'/%3E%3Cuse href='%23p' transform='translate(92 2.4) scale(1.15)'/%3E%3Cuse href='%23p' transform='translate(126 21.6) scale(.85)'/%3E%3Cpath fill-rule='evenodd' d='M164 78L204 46L244 78Z M197 78L204 58L211 78Z'/%3E%3C/svg%3E");
+  /* Hero: pinus di sisi kanan */
+  --w-hr:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='100' viewBox='0 0 260 100'%3E%3Cdefs%3E%3Cpath id='p' d='M0 0L2.2 6L3.2 9.5L1.6 9L6 17L7.2 21L3.4 20L9.6 29L11 33L5 31.5L13 41L14.6 45.5L6.5 43.5L16.5 53L18 58L2 56V64H-2V56L-18.4 58.4L-16.8 53L-6.8 43.8L-15 45.2L-13.4 40.6L-5.4 31.2L-11.4 33.4L-9.8 29.4L-3.6 20.2L-7.4 21.2L-6.2 16.8L-1.8 9.2L-3.4 9.7L-2.4 5.8Z'/%3E%3C/defs%3E%3Cuse href='%23p' transform='translate(48 24.8) scale(.8)'/%3E%3Cuse href='%23p' transform='translate(84 8.8) scale(1.05)'/%3E%3Cuse href='%23p' transform='translate(120 18.4) scale(.9)'/%3E%3Cuse href='%23p' transform='translate(156 2.4) scale(1.15)'/%3E%3Cuse href='%23p' transform='translate(192 15.2) scale(.95)'/%3E%3Cuse href='%23p' transform='translate(228 5.6) scale(1.1)'/%3E%3C/svg%3E");
+  /* Hero: pinus sisi kanan versi ringkas untuk layar sempit */
+  --w-hr-s:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='130' height='100' viewBox='0 0 130 100'%3E%3Cdefs%3E%3Cpath id='p' d='M0 0L2.2 6L3.2 9.5L1.6 9L6 17L7.2 21L3.4 20L9.6 29L11 33L5 31.5L13 41L14.6 45.5L6.5 43.5L16.5 53L18 58L2 56V64H-2V56L-18.4 58.4L-16.8 53L-6.8 43.8L-15 45.2L-13.4 40.6L-5.4 31.2L-11.4 33.4L-9.8 29.4L-3.6 20.2L-7.4 21.2L-6.2 16.8L-1.8 9.2L-3.4 9.7L-2.4 5.8Z'/%3E%3C/defs%3E%3Cuse href='%23p' transform='translate(26 18.4) scale(.9)'/%3E%3Cuse href='%23p' transform='translate(62 5.6) scale(1.1)'/%3E%3Cuse href='%23p' transform='translate(100 15.2) scale(.95)'/%3E%3C/svg%3E");
   /* b: hutan pinus */
   --w-b:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1440' height='100' viewBox='0 0 1440 100'%3E%3Cdefs%3E%3Cpath id='p' d='M0 0L2.2 6L3.2 9.5L1.6 9L6 17L7.2 21L3.4 20L9.6 29L11 33L5 31.5L13 41L14.6 45.5L6.5 43.5L16.5 53L18 58L2 56V64H-2V56L-18.4 58.4L-16.8 53L-6.8 43.8L-15 45.2L-13.4 40.6L-5.4 31.2L-11.4 33.4L-9.8 29.4L-3.6 20.2L-7.4 21.2L-6.2 16.8L-1.8 9.2L-3.4 9.7L-2.4 5.8Z'/%3E%3C/defs%3E%3Cpath d='M0 68H100C220 68 260 60 380 60C500 60 540 70 680 70C820 70 860 62 980 62C1100 62 1140 68 1260 68H1440V100H0Z'/%3E%3Cuse href='%23p' transform='translate(26 12.4) scale(.9)'/%3E%3Cuse href='%23p' transform='translate(58 28.4) scale(.65)'/%3E%3Cuse href='%23p' transform='translate(92 6) scale(1)'/%3E%3Cuse href='%23p' transform='translate(345 20.4) scale(.65)'/%3E%3Cuse href='%23p' transform='translate(380 4.4) scale(.9)'/%3E%3Cuse href='%23p' transform='translate(418 17.2) scale(.7)'/%3E%3Cuse href='%23p' transform='translate(645 27.2) scale(.7)'/%3E%3Cuse href='%23p' transform='translate(682 8) scale(1)'/%3E%3Cuse href='%23p' transform='translate(720 24) scale(.75)'/%3E%3Cuse href='%23p' transform='translate(945 19.2) scale(.7)'/%3E%3Cuse href='%23p' transform='translate(982 3.2) scale(.95)'/%3E%3Cuse href='%23p' transform='translate(1018 22.4) scale(.65)'/%3E%3Cuse href='%23p' transform='translate(1290 9.2) scale(.95)'/%3E%3Cuse href='%23p' transform='translate(1325 28.4) scale(.65)'/%3E%3Cuse href='%23p' transform='translate(1365 6) scale(1)'/%3E%3Cuse href='%23p' transform='translate(1405 31.6) scale(.6)'/%3E%3C/svg%3E");
   /* c: bukit berlapis, bendera, pinus */
@@ -73,10 +83,15 @@ p{color:inherit}
 .wave{position:absolute;left:0;right:0;bottom:-1px;height:var(--wh);z-index:1;pointer-events:none;overflow:hidden}
 .wave i{position:absolute;inset:0;background:var(--next);-webkit-mask-image:var(--shape);mask-image:var(--shape);-webkit-mask-repeat:repeat-x;mask-repeat:repeat-x;-webkit-mask-size:auto 100%;mask-size:auto 100%;-webkit-mask-position:0 100%;mask-position:0 100%}
 .wave i:nth-child(1){--shape:var(--w-back);opacity:.5;-webkit-mask-position:-300px 100%;mask-position:-300px 100%}
-.wave.a i:nth-child(2){--shape:var(--w-a)}
 .wave.b i:nth-child(2){--shape:var(--w-b)}
 .wave.c i:nth-child(2){--shape:var(--w-c)}
 .wave.d i:nth-child(2){--shape:var(--w-d)}
+
+/* Batas hero: lebih tinggi, bukit menjulang dari tepi kiri dan kanan, tenda dan pinus di depannya */
+.hero.diagonal{padding-bottom:calc(var(--hh) + 36px)}
+.wave.hero-w{height:var(--hh)}
+.wave.hero-w i:nth-child(1){--shape:var(--w-hh-back);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-position:0 0;mask-position:0 0}
+.wave.hero-w i:nth-child(2){-webkit-mask-image:var(--w-hh),var(--w-hl),var(--w-hr);mask-image:var(--w-hh),var(--w-hl),var(--w-hr);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-size:100% 100%,auto 100%,auto 100%;mask-size:100% 100%,auto 100%,auto 100%;-webkit-mask-position:0 0,left bottom,right bottom;mask-position:0 0,left bottom,right bottom}
 
 /* ===== Sekelompok burung terbang di hero, berulang tiap 30 detik ===== */
 .birds{position:absolute;inset:0;overflow:hidden;z-index:1;pointer-events:none}
@@ -99,19 +114,20 @@ p{color:inherit}
 .num{display:block;margin-bottom:8px;color:var(--red);font-size:2.4rem;font-weight:900;line-height:1}
 .deep .num{color:#ffb8bb}
 .contact-box{max-width:650px;margin:32px auto 0;padding:28px;border:1px solid #ffffff55;border-radius:12px;background:#ffffff12}
+#kontak{background:linear-gradient(180deg,var(--red-soft) 0%,#ffe3e4 58%,#ffcdd0 100%);padding-bottom:calc(var(--wh) + 150px)}
 #kontak .contact-box{border-color:var(--line);background:#fff;color:var(--ink);font-weight:700}
 #kontak .btn.light{color:var(--red-deep);border-color:var(--red-deep)}
 
-/* ===== Footer dengan awan bergerak ===== */
-footer{position:relative;overflow:hidden;padding:104px 20px 30px;background:var(--footer);color:#ffffffbd;text-align:center;font-size:.82rem}
-footer p{position:relative;z-index:1;color:inherit}
-.sky{position:absolute;inset:0;pointer-events:none}
+/* ===== Awan bergerak di langit, di atas pohon pada bagian paling bawah ===== */
+.sky{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
 .cloud{position:absolute;left:-240px;fill:#fff;animation:cloud linear infinite}
-.cloud.c1{top:14%;width:150px;height:75px;opacity:.2;animation-duration:70s;animation-delay:-12s}
-.cloud.c2{top:42%;width:100px;height:50px;opacity:.14;animation-duration:95s;animation-delay:-55s}
-.cloud.c3{top:6%;width:200px;height:100px;opacity:.15;animation-duration:120s;animation-delay:-80s}
-.cloud.c4{top:50%;width:124px;height:62px;opacity:.22;animation-duration:82s;animation-delay:-30s}
+.cloud.c1{bottom:calc(var(--wh) + 30px);width:150px;height:75px;opacity:.95;animation-duration:70s;animation-delay:-12s}
+.cloud.c2{bottom:calc(var(--wh) + 14px);width:100px;height:50px;opacity:.85;animation-duration:95s;animation-delay:-55s}
+.cloud.c3{bottom:calc(var(--wh) + 44px);width:190px;height:95px;opacity:.9;animation-duration:120s;animation-delay:-80s}
+.cloud.c4{bottom:calc(var(--wh) + 22px);width:124px;height:62px;opacity:.9;animation-duration:82s;animation-delay:-30s}
 @keyframes cloud{from{transform:translateX(0)}to{transform:translateX(calc(100vw + 480px))}}
+
+footer{padding:30px 20px;background:var(--footer);color:#ffffffbd;text-align:center;font-size:.82rem}
 
 .js .r{opacity:0;transform:translateY(34px);transition:opacity .7s,transform .7s}
 .js .r.show{opacity:1;transform:none}
@@ -145,11 +161,13 @@ footer p{position:relative;z-index:1;color:inherit}
  .hero{padding-top:120px}
  .diagonal{padding-bottom:calc(var(--wh) + 48px)}
  .card{padding:22px}
+ .wave.hero-w i:nth-child(2){-webkit-mask-image:var(--w-hh),var(--w-hl),var(--w-hr-s);mask-image:var(--w-hh),var(--w-hl),var(--w-hr-s)}
 }
 @media(prefers-reduced-motion:reduce){
  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
  .js .r{opacity:1;transform:none}
  .birds{display:none}
+ .cloud.c1{left:12%}.cloud.c2{left:62%}.cloud.c3{left:36%}.cloud.c4{left:80%}
 }
 </style>
 </head>
@@ -184,7 +202,7 @@ footer p{position:relative;z-index:1;color:inherit}
   <p class="lead tagline">Tempat bertumbuh, belajar memimpin, dan mengabdi melalui Gerakan Pramuka.</p>
   <a class="btn" href="#daftar">PENERIMAAN ANGGOTA BARU <span aria-hidden="true">↗</span></a>
  </div>
- <div class="wave a" aria-hidden="true"><i></i><i></i></div>
+ <div class="wave hero-w" aria-hidden="true"><i></i><i></i></div>
 </section>
 
 <section id="tentang" class="white diagonal" style="--next:var(--mist)">
@@ -231,25 +249,23 @@ footer p{position:relative;z-index:1;color:inherit}
 </section>
 
 <section id="kontak" class="soft diagonal" style="--next:var(--footer)">
- <div class="in r">
-  <p class="eyebrow" style="color:var(--red)">Terhubung</p>
-  <h2>Kontak</h2>
-  <p class="section-copy"><a href="https://wa.me/6288242157335">WhatsApp +62 882-4215-7335</a></p>
-  <div class="contact-box">Ambalan La Surullah Petta Lopo</div>
-  <a class="btn light" href="#tentang">KENALI AMBALAN <span aria-hidden="true">↑</span></a>
- </div>
- <div class="wave d" aria-hidden="true"><i></i><i></i></div>
-</section>
-</main>
-<footer>
  <div class="sky" aria-hidden="true">
   <svg class="cloud c1" viewBox="0 0 120 60"><use href="#cloud"/></svg>
   <svg class="cloud c2" viewBox="0 0 120 60"><use href="#cloud"/></svg>
   <svg class="cloud c3" viewBox="0 0 120 60"><use href="#cloud"/></svg>
   <svg class="cloud c4" viewBox="0 0 120 60"><use href="#cloud"/></svg>
  </div>
- <p>© <span id="year"></span> Ambalan La Surullah Petta Lopo</p>
-</footer>
+ <div class="in r">
+  <p class="eyebrow" style="color:var(--red)">Terhubung</p>
+  <h2>Kontak</h2>
+  <p class="section-copy">[Instagram atau nomor resmi ambalan]</p>
+  <div class="contact-box">Ambalan La Surullah Petta Lopo</div>
+  <a class="btn light" href="#tentang">KENALI AMBALAN <span aria-hidden="true">↑</span></a>
+ </div>
+ <div class="wave d" aria-hidden="true"><i></i><i></i></div>
+</section>
+</main>
+<footer>© <span id="year"></span> Ambalan La Surullah Petta Lopo</footer>
 
 <script>
 const nav=document.querySelector('nav'),bar=document.getElementById('bar');
