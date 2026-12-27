@@ -50,5 +50,6 @@
   content:"Syarat menjadi anggota:\A Siswa atau alumni SMA Negeri 9 Maros\A Telah dikukuhkan pada Penerimaan Tamu Ambalan\A Menyetujui Adat Ambalan\A Tidak sedang bergabung dengan ambalan lain\A\A Jadwal: segera diumumkan";
 }
 
-/* Tahun penerimaan */
+/* Tahun penerimaan: judul dan tombol di bagian atas */
 #daftar h2::after{content:" 2027"}
+.hero .btn span::before{content:"2027\00a0\00a0"}
