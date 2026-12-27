@@ -21,3 +21,8 @@
 @media(max-width:560px){
   .wave.hero-w::before{-webkit-mask-image:var(--w-hr-s),var(--w-hr-s);mask-image:var(--w-hr-s),var(--w-hr-s)}
 }
+
+/* Ambalan tidak punya visi misi: sembunyikan kartunya */
+#tentang .card:nth-child(1),#tentang .card:nth-child(2){display:none}
+#tentang .grid{grid-template-columns:minmax(0,420px);justify-content:center}
+#tentang .card-mark{display:none}
