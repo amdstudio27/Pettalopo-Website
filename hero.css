@@ -1,3 +1,4 @@
+@charset "utf-8";
 /* Hero: bayangan bukit (belakang), pinus marun (tengah), bukit putih (depan) */
 
 /* Pinus di belakang bukit putih */
@@ -26,3 +27,25 @@
 #tentang .card:nth-child(1),#tentang .card:nth-child(2){display:none}
 #tentang .grid{grid-template-columns:minmax(0,420px);justify-content:center}
 #tentang .card-mark{display:none}
+
+/* ===== Isi dari buku adat (teks pengganti bagian yang masih kosong) ===== */
+#tentang .section-copy,#tentang .card p,#daftar .lead{font-size:0}
+#tentang .section-copy::after,#tentang .card p::after,#daftar .lead::after{display:block;white-space:pre-line}
+
+/* Sejarah singkat dan identitas */
+#tentang .section-copy::after{
+  font-size:1rem;
+  content:"Nama ambalan diambil dari La Surullah Petta Lopo, tokoh sekaligus panglima pasukan khusus Kerajaan Marusu, Laskar Tubarani. Ia memegang teguh sumpahnya untuk tidak naik takhta selama Belanda masih berada di tanah Bugis, meski didesak. Keteguhan dan jiwa kesatrianya menjadi teladan warga ambalan.\A\A Gugus Depan 10.035-10.036\A Pangkalan SMA Negeri 9 Maros\A Pusaka Adat: Badik\A Semboyan: Kualleangi Tallanga Na Toalia";
+}
+
+/* Dewan Ambalan */
+#tentang .card p::after{
+  font-size:.94rem;
+  content:"Pradana\A Pemangku Adat\A Kerani\A Bendahara\A Humas";
+}
+
+/* Syarat menjadi anggota */
+#daftar .lead::after{
+  font-size:1rem;
+  content:"Syarat menjadi anggota:\A Siswa atau alumni SMA Negeri 9 Maros\A Telah dikukuhkan pada Penerimaan Tamu Ambalan\A Menyetujui Adat Ambalan\A Tidak sedang bergabung dengan ambalan lain\A\A Jadwal: segera diumumkan";
+}
