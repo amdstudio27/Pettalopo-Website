@@ -53,3 +53,7 @@
 /* Tahun penerimaan: judul dan tombol di bagian atas */
 #daftar h2::after{content:" 2027"}
 .hero .btn span::before{content:"2027\00a0\00a0"}
+
+/* Semboyan di bagian atas */
+.hero .lead{font-size:0}
+.hero .lead::after{content:"\201CKualleangi Tallanga Na Toalia\201D";font-size:clamp(1rem,2.5vw,1.16rem)}
