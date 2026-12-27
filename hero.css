@@ -28,14 +28,14 @@
 #tentang .grid{grid-template-columns:minmax(0,420px);justify-content:center}
 #tentang .card-mark{display:none}
 
-/* ===== Isi dari buku adat (teks pengganti bagian yang masih kosong) ===== */
+/* ===== Isi bagian yang masih kosong ===== */
 #tentang .section-copy,#tentang .card p,#daftar .lead{font-size:0}
 #tentang .section-copy::after,#tentang .card p::after,#daftar .lead::after{display:block;white-space:pre-line}
 
-/* Sejarah singkat dan identitas */
+/* Tentang Ambalan */
 #tentang .section-copy::after{
   font-size:1rem;
-  content:"Nama ambalan diambil dari La Surullah Petta Lopo, tokoh sekaligus panglima pasukan khusus Kerajaan Marusu, Laskar Tubarani. Ia memegang teguh sumpahnya untuk tidak naik takhta selama Belanda masih berada di tanah Bugis, meski didesak. Keteguhan dan jiwa kesatrianya menjadi teladan warga ambalan.\A\A Gugus Depan 10.035-10.036\A Pangkalan SMA Negeri 9 Maros\A Pusaka Adat: Badik\A Semboyan: Kualleangi Tallanga Na Toalia";
+  content:"Ambalan La Surullah Petta Lopo adalah ambalan yang berpangkalan di UPT SMA Negeri 9 Maros, dengan nomor gugus depan 10.035-10.036.";
 }
 
 /* Dewan Ambalan */
