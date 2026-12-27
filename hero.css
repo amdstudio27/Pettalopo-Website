@@ -1,0 +1,31 @@
+/* Hero: bayangan bukit (belakang), pinus marun (tengah), bukit putih (depan), tenda kuning */
+
+/* Pinus di belakang bukit putih */
+.wave.hero-w::before{
+  content:"";position:absolute;inset:0;z-index:1;background:#7a0a14;transform:translateY(10%);
+  -webkit-mask-image:var(--w-hr-s),var(--w-hr);mask-image:var(--w-hr-s),var(--w-hr);
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+  -webkit-mask-size:auto 100%;mask-size:auto 100%;
+  -webkit-mask-position:left bottom,right bottom;mask-position:left bottom,right bottom;
+}
+
+/* Bukit putih landai dan rendah */
+.wave.hero-w i:nth-child(2){
+  z-index:2;
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath d='M0 74C240 66 420 84 720 82C1020 80 1200 66 1440 74V100H0Z'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath d='M0 74C240 66 420 84 720 82C1020 80 1200 66 1440 74V100H0Z'/%3E%3C/svg%3E");
+  -webkit-mask-size:100% 100%;mask-size:100% 100%;
+  -webkit-mask-position:0 0;mask-position:0 0;
+}
+
+/* Tenda kuning di depan bukit */
+.wave.hero-w::after{
+  content:"";position:absolute;z-index:3;left:24%;bottom:calc(var(--hh) * .12);
+  height:calc(var(--hh) * .3);aspect-ratio:5/2;background:#ffd34d;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 32'%3E%3Cpath fill-rule='evenodd' d='M0 32L40 0L80 32Z M33 32L40 12L47 32Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 32'%3E%3Cpath fill-rule='evenodd' d='M0 32L40 0L80 32Z M33 32L40 12L47 32Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+}
+
+@media(max-width:560px){
+  .wave.hero-w::before{-webkit-mask-image:var(--w-hr-s),var(--w-hr-s);mask-image:var(--w-hr-s),var(--w-hr-s)}
+}
